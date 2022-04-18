@@ -1,13 +1,17 @@
 ## This guide assists you in running Laminar in local
 ### What You Need
-1. Clone laminar-grpc
-2. Clone laminar-web
+1. Clone laminar with sub-modules
 3. Be sure to be on Java 11
 4. Your favourite IDE
 
 ### Changing configurations : 1. properties, jdbc and create local laminar db
 
-#### 1. Create laminarDB:
+#### 1. Clone repo with all submodules
+```git
+git clone --recurse git@github.com:nurture-farm/laminar.git
+```
+
+#### 2. Create laminarDB:
 
 Run the below command to create laminarDB in your local
 ```sql
@@ -15,12 +19,12 @@ CREATE DATABASE `laminarDB` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8m
 ```
 
 
-#### 2. application.properties
+#### 3. application.properties
 Open laminar-web repo in an IDE and navigate to `src/main/resources/application.properties`
 ![image](https://user-images.githubusercontent.com/67927586/163364737-404a4a6c-2e60-420e-89d8-8afb8458161d.png)
 Now change `dbUrl`, `username`, `password` to your local database credentials. `localpath` will be the path of laminar-web in your computer.
 
-#### 3. jdbc.config
+#### 4. jdbc.config
 In laminar-web nagivate to `jdbc.conf`
 ![image](https://user-images.githubusercontent.com/67927586/163364757-6644da04-dbb0-464b-bf50-1ed24416803c.png)
 In this file you need to change connectionUrl, login and password. The database name should be same as in step1 and credentials should match with the step2.
